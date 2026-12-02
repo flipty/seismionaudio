@@ -3,4 +3,12 @@
     background-size: cover;
     min-height: 700px;
   }
+  .home-main-content {
+    &.text-White {
+        color: #FFF;
+    }
+    &.text-Black {
+        color: #222;
+    }
+  }
 }

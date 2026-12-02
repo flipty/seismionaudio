@@ -179,3 +179,9 @@ footer .footer-container .navigation nav.menu-menu-1-container > ul > li > ul > 
   background-size: cover;
   min-height: 700px;
 }
+.page-template-template-home .home-main-content.text-White {
+  color: #FFF;
+}
+.page-template-template-home .home-main-content.text-Black {
+  color: #222;
+}

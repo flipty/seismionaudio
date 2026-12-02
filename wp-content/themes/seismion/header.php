@@ -14,7 +14,12 @@
     <div class="header-container">
       <div class="branding">
         <a href="/">
+          <?php if(is_front_page()){?>
           <img src="/wp-content/themes/seismion/images/logo-dark.png" alt="Seismion Audio" class="logo">
+          <?php } ?>
+          <?php if(!is_front_page()){?>
+          <img src="/wp-content/themes/seismion/images/logo.png" alt="Seismion Audio" class="logo">
+          <?php } ?>
         </a>
       </div>
       <div class="navigation">
