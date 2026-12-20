@@ -33,7 +33,7 @@ p, li {
 }
 
 main {
-  padding-top: 100px;
+  padding-top: 70px;
 }
 
 header {
@@ -54,12 +54,35 @@ header {
     }
     .navigation {
       padding-right: 30px;
+      @include breakpoint(mobile){
+        display: block;
+        padding: 0;
+        width: 100%;
+        position: absolute;
+      }
       nav.menu-menu-1-container {
+        @include breakpoint(mobile){
+          position: fixed;
+          width: 100%;
+          left: 0;
+          top: 50px;
+        }
         > ul {
           display: flex;
+          @include breakpoint(mobile){
+            width: 100%;
+            display: block;
+            background: $black90;
+            padding: 0;
+          }
           > li {
             list-style-type: none;
             margin: 0 15px;
+            @include breakpoint(mobile){
+              display: block;
+              margin: 0;
+              // background: red;
+            }
             a {
               color: $green;
               font-size: 11px;
@@ -73,6 +96,13 @@ header {
               line-height: 13px;
               padding-top: 2px;
               transition: all 250ms;
+              @include breakpoint(mobile){
+                text-align: center;
+                padding: 10px 0;
+                font-size: 16px;
+                line-height: 1em;
+                //padding-top: 4px;
+              }
               &:hover {
                 color: $white;
                 border-top: solid 1px $white;
@@ -96,13 +126,62 @@ header {
         }
       }
     }
+    .hamburger {
+      .nav-trigger {
+        width: 50px;
+        height: 60px;
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: 15px;
+        //background: red;
+        &.inactive {
+          span {
+            transition: all 250ms;
+            &.top {
+              transform: rotate(0deg);
+              top: 0;
+            }
+            &.mid {
+              margin: 14px 0;
+              opacity: 1;
+            }
+            &.bot {
+              transform: rotate(0deg);
+              bottom: 0;
+            }
+          }
+        }
+        span {
+          display: block;
+          background: $green;
+          width: 100%;
+          height: 4px;
+          border-radius: 8px;
+          position: relative;
+          z-index: 10;         
+          &.top {
+            top: 18px;
+            transform: rotate(45deg);
+          }
+          &.mid {
+            margin: 14px 0;
+            opacity: 0;
+          }
+          &.bot {
+            transform: rotate(-45deg);
+            bottom: 18px;
+          }
+        }
+      }
+    }
   }
 }
   
 footer {
   background: $black15;
   background: linear-gradient(90deg, $white 15%, $black15 75%);
-  position: fixed;
+  //position: fixed;
   width: 100%;
   .footer-container {
     display: flex;

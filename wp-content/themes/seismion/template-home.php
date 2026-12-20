@@ -12,13 +12,39 @@ $background = get_field('main_background');
 $color = get_field('main_text_color');
 ?>
 
-<main style="background-image: url('<?php echo wp_get_attachment_image_url( $background, 'full' ); ?>');">
-	<div class="container">
-		<div class="home-main-content text-<?php echo $color;?>">
+<main>
+	
+	<section class="main-content text-<?php echo $color;?>" style="background-image: url('<?php echo wp_get_attachment_image_url( $background, 'full' ); ?>');">
+		<div class="container">
+			<div class="inner">
 			<?php the_content();?>
+			</div>
 		</div>
-	</div>
+	</section>
+
+	<section class="secondary-content" style="background-image: url('<?php echo wp_get_attachment_image_url( get_field('secondary_image'), 'full' ); ?>');">
+		<div class="secondary-inner">
+			<div class="photo"></div>
+			<div class="content">
+				<div class="inner">
+					<?php echo get_field('secondary_content');?>
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	<section class="dealer">
+		<div class="dealer-content container">
+			<h2><em>FEEL THE DIFFERENCE</em>FIND A SEISMION DEALER</h2>
+			<a href="/dealers">
+				<em></em>
+				<span>CLICK HERE</span>
+			</a>
+		</div>
+	</section>
+
 </main>
+
 <?php
 	endwhile;
 endif;

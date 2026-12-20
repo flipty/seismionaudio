@@ -9,12 +9,18 @@
       @content;
     }
   }
+  @if $point == homehelper {
+    @media only screen and (min-width: 992px) and (max-width: 1250px) {
+      @content;
+    }
+  }
 }
 
 $white: #ffffff;
 $black: #000000;
 $green: rgba(119, 213, 24, 1);
 $darkgreen: darken($green, 10%);
+$lightgreen: lighten($green, 40%);
 $gold:  #f28e25;
 $red:   #d43248;
 $blue:  #121f45;
@@ -34,6 +40,12 @@ $white10: rgba(255,255,255,0.1);
 
 .mobile-only {
   @include breakpoint(desktop){
+    display: none !important;
+  }
+}
+
+.desktop-only {
+  @include breakpoint(mobile){
     display: none !important;
   }
 }

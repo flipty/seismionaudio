@@ -22,12 +22,19 @@
           <?php } ?>
         </a>
       </div>
-      <div class="navigation">
+      <div class="navigation desktop-only">
       <?php wp_nav_menu( array(
         'menu' => 'Header Menu',
         'menu_class' => 'header-nav',
         'container' => 'nav'
         )); ?>
+      </div>
+      <div class="hamburger mobile-only">
+        <a class="nav-trigger inactive">
+          <span class="top"></span>
+          <span class="mid"></span>
+          <span class="bot"></span>
+        </a>
       </div>
     </div>
 </header>

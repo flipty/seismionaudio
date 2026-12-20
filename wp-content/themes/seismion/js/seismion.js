@@ -1,13 +1,18 @@
 // interface.js
 var seismion = {
   hamburger: function() {
-    var $toggler = $('button.navbar-toggler');
-    $navbar = $('.navbar-collapse');
-    $toggler.on('touchend', function(e) {
-      var $hamburger = $(this).find('a.hamburger');
-      $hamburger.toggleClass('active');
-      $navbar.toggleClass('show');
-      console.log($navbar);
+    console.log('hamb');
+    var $toggler = $('a.nav-trigger');
+    $navbar = $('header div.navigation');
+    $toggler.on('click', function(e) {
+      console.log('hamb!');
+      $(this).toggleClass('inactive');
+      $navbar.toggleClass('desktop-only');
+      // var $hamburger = $(this).find('a.hamburger');
+      // $hamburger.toggleClass('active');
+      // $navbar.toggleClass('show');
+      // console.log($navbar);
+      // event.preventDefault();
     });
   }
 
@@ -16,5 +21,5 @@ var seismion = {
 $(document).ready(function() {
   console.log('seismion.js'); 
   // seismion.headerScroll();
-  //seismion.hamburger();
+  seismion.hamburger();
 });
