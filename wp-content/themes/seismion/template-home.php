@@ -22,9 +22,18 @@ $color = get_field('main_text_color');
 		</div>
 	</section>
 
-	<section class="secondary-content" style="background-image: url('<?php echo wp_get_attachment_image_url( get_field('secondary_image'), 'full' ); ?>');">
+	<section class="secondary-content">
 		<div class="secondary-inner">
-			<div class="photo"></div>
+			<div class="photo">
+				<div class="slide">
+					<?php while (have_rows('carousel_images')){  
+					the_row();
+					$image = get_sub_field('carousel_image');
+					?>
+					<div style="background-image:url('<?php echo wp_get_attachment_image_url( $image, 'full' ); ?>')"></div>
+					<?php } ?>
+				</div>
+			</div>
 			<div class="content">
 				<div class="inner">
 					<?php echo get_field('secondary_content');?>
