@@ -37,7 +37,6 @@ main {
 }
 
 header {
-  // background: $white25;
   position: absolute;
   width: 100%;
   .header-container {
@@ -176,12 +175,47 @@ header {
       }
     }
   }
+  &.subpage {
+    .header-container {
+      .navigation {
+        nav.menu-menu-1-container {
+          > ul {
+            > li {
+              a {
+                &:hover {
+                  color: $black;
+                  border-top: solid 1px $black;
+                  border-bottom: solid 1px $black;
+                }
+              }
+              &.current_page_item {
+                a {
+                  color: $black;
+                  border-top: solid 1px $black;
+                  border-bottom: solid 1px $black;
+                  &:hover {
+                    color: $green;
+                    border-top: solid 1px $green;
+                    border-bottom: solid 1px $green;
+                  }
+                  @include breakpoint(mobile){
+                    color: $white;
+                    border-bottom: solid 1px transparent;
+                    border-top: solid 1px transparent;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
   
 footer {
   background: $black15;
   background: linear-gradient(90deg, $white 15%, $black15 75%);
-  //position: fixed;
   width: 100%;
   .footer-container {
     display: flex;
@@ -225,12 +259,62 @@ footer {
                 a {
                   display: block;
                 }
-                
               }
             }
           }
         }
       }
+    }
+  }
+}
+
+.page-template-default {
+  h1 {
+    padding-top: 1em;
+    padding-bottom: 0.5em;
+  }
+  main {
+    p {
+      line-height: 1.7em;
+      margin-bottom: 1em;
+    }
+    a {
+      color: $darkgreen;
+    }
+  }
+  footer {
+    margin-top: 60px;
+  }
+}
+
+#storepoint-container {
+  #storepoint-results-container {
+    .storepoint-location {
+      a {
+        font-weight: 600;
+        color: $darkgreen !important;
+      }
+    }
+  }
+  .mapboxgl-popup-content {
+    background-color: $black75 !important;
+    color: $white;
+  }
+  #storepoint-panel a, #storepoint-container .storepoint-location-popup a,
+  #storepoint-map div.storepoint-location-popup a {
+    color: $green !important;
+  }
+  #storepoint-map div.storepoint-location-popup a.storepoint-popup-directions {
+    background-color: $green !important;
+    color: $black !important;
+    font-weight: 600;
+  }
+  .stpt-marker.mapboxgl-marker.mapboxgl-marker-anchor-bottom {
+    svg {
+     path {
+      fill: $green;
+      stroke: $darkgreen;
+     } 
     }
   }
 }

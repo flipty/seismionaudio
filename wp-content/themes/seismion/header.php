@@ -10,7 +10,7 @@
 </head>
 <body <?php body_class(); ?>>
 
-<header>
+<header<?php if(!is_front_page()){ echo ' class="subpage"';}?>>
     <div class="header-container">
       <div class="branding">
         <a href="/">
