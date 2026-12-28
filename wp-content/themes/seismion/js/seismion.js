@@ -10,7 +10,6 @@ var seismion = {
       $navbar.toggleClass('desktop-only');
     });
   }
-
 }
 
 $(document).ready(function() {
